@@ -1,0 +1,305 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Burger Landing Page</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" 
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" 
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      text-decoration: none;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      color: white;
+      animation: fadeIn 1s ease-in-out;
+      background-color: black;
+      background-attachment: fixed;
+    }
+
+    header {
+      width: 100%;
+      height: 100vh;
+      background-color: transparent;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    #stars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background-color: #fff;
+      animation: twinkle 2s infinite;
+      box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.5);
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.5; }
+      50% { opacity: 1; }
+      100% { opacity: 0.5; }
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      /* padding: 0 40px; */
+      animation: slideInFromTop 1s ease-in-out;
+    }
+
+    .navbar img {
+      width: 50px;
+      animation: rotateIn 1s ease-in-out;
+    }
+
+    .navbar .center-nav {
+      display: flex;
+    }
+
+    .center-nav a,
+    .socail a {
+      color: white;
+      margin-left: 30px;
+      font-size: 1.3rem;
+      transition: all 0.5s ease;
+      animation: fadeInUp 1s ease-in-out;
+    }
+
+    .center-nav a:first-child {
+      color: rgb(255, 140, 0);
+      margin-left: 0;
+    }
+
+    .center-nav a:hover,
+    .socail a:hover {
+      color: rgb(255, 140, 0);
+      text-shadow: 0 0 30px rgb(255, 140, 0);
+    }
+
+    .text {
+      position: relative;
+      top: 10rem;
+      left: 11rem;
+      letter-spacing: 1px;
+      animation: fadeInUp 1s ease-in-out;
+    }
+
+    .text h1 {
+      font-weight: bold;
+      font-size: 4rem;
+      font-family: sans-serif;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      color: white;
+      border: 2px solid;
+      position: relative;
+      top: 3rem;
+      padding: 14px 25px;
+      border-radius: 6px;
+      transition: all 0.5s ease;
+      margin-right: 10px;
+    }
+
+    .btn:hover {
+      background-color: rgb(255, 140, 0);
+      box-shadow: 0 0 10px 2px rgb(255, 140, 0);
+    }
+
+    .text p {
+      width: 46%;
+      animation: fadeInUp 1s ease-in-out 1s backwards;
+    }
+
+    .burger {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      width: 90%;
+      padding: 20px;
+      animation: slideInFromBottom 1s ease-in-out 1.5s backwards;
+    }
+
+    .burger img {
+      width: 100px;
+      height: 100px;
+      margin-left: 20px;
+      object-fit: cover;
+      border: 2px solid white;
+      transition: transform 0.3s ease;
+      animation: fadeInUp 1s ease-in-out 2s backwards;
+      cursor: pointer;
+    }
+
+    .burger img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px rgba(255, 255, 0, 0.8);
+    }
+
+    .burger-img img {
+      position: absolute;
+      width: 38%;
+      height: 74%;
+      right: 47px;
+      top: 7rem;
+      filter: drop-shadow(63px 90px 20px white);
+      animation: fadeInUp 1s ease-in-out 2.5s backwards;
+      display: none;
+      background: none;
+      background-color: transparent;
+    }
+
+burger-img img.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInFromTop {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideInFromBottom {
+      from {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes rotateIn {
+      from {
+        transform: rotate3d(0, 0, 1, -200deg);
+        opacity: 0;
+      }
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div id="stars"></div>
+
+    <div class="navbar">
+      <img src="/image/logo.png" alt="logo">
+      <div class="center-nav">
+        <a href="#">Home</a>
+        <a href="#">Menu</a>
+        <a href="#">About</a>
+        <a href="#">Shop</a>
+      </div>
+      <div class="socail">
+        <a href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+        <a href="#"><i class="fa-solid fa-cart-plus"></i></a>
+        <a href="#"><i class="fa-solid fa-house"></i></a>
+      </div>
+    </div>
+
+    <div class="text">
+      <h1>THE ULTIMATE <br /> BURGER HAUEM</h1>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas cupiditate assumenda odio.</p>
+      <a href="#" class="btn">Order Now</a>
+      <a href="#" class="btn">View More</a>
+    </div>
+
+    <div class="burger">
+      <img src="image/burger.png" alt="">
+      <img src="image/pngwing.com (12).png" alt="">
+      <img src="image/buger2.png" alt="">
+      <img src="image/Flying Burger PNG Image - 2084x2084.png" alt="">
+      <img src="image/pngwing.com (16).png" alt="">
+    </div>
+
+    <div class="burger-img">
+      <img src="image/Floating-burger-PNG.png" alt="" class="active">
+    </div>
+  </header>
+
+  <script>
+    const burgerImages = document.querySelectorAll('.burger img');
+    const mainImage = document.querySelector('.burger-img img');
+
+    burgerImages.forEach((img) => {
+      img.addEventListener("click", () => {
+        burgerImages.forEach(img => img.classList.remove('active'));
+        img.classList.add('active');
+        mainImage.src = img.src;
+      });
+    });
+
+    function createStars() {
+      const starsContainer = document.getElementById('stars');
+      const windowWidth = window.innerWidth;
+      const windowHeight = window.innerHeight;
+
+      for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = `${Math.random() * windowWidth}px`;
+        star.style.top = `${Math.random() * windowh}px`;
+        starsContainer.appendChild(star);
+      }
+    }
+
+    createStars();
+  </script>
+</body>
+</html>
+
+
+
